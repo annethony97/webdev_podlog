@@ -1,4 +1,28 @@
 # webdev_podlog
+
+<h2>Assignment 2 - Express Routing + CRUD Operations using SQLite Database.</h2>
+<h3>Deliverable 3 - Routing and Middleware configuration (15 Points)</h3>
+<p>For this deliverable, you will focus on implementing the necessary middleware needed to configure and route your application. Feel free to refer back to the node.js presentation for code samples and an explanation of concepts.</p>
+
+<p>Middleware is implemented for static files such as images, pdf's, etc (2 points)</p>
+<p>Middleware is implemented for view templating engine (2 points)</p>
+<p>Middleware configured to parse JSON data and interpret form data. Implement the following code below to meet requirement. (2 points)</p>
+ // parse application/json
+app.use(express.json());
+
+// For parsing application/x-www-form-urlencoded
+app.use(express.urlencoded({ extended: true }));
+<p>Application has a minimum of 5 routes implemented</p>
+<p>A minimum of three routes should accept data. Both the GET and POST methods will need to be represented in your routing functions (5 points)</p>
+<p>At a minimum one route should make a call to an external REST API</p>
+<p>A minimum of three routes should render data back to the client/user interface. (4 points)</p>
+<p>At a minimum one route should return JSON data from external REST API to the interface</p>
+<h3>Deliverable 4 - Database implementation (15 Points)</h3>
+<p>Your application contains a file titled "database.js" and all of your SQL queries are listed and identified. (2 points)</p>
+<p>Your database.js file contains a minimum of 4 queries that represent the Create, Retrieve, Update and Delete (CRUD) functionality. (8 points)</p>
+<p>Database queries are represented within the routes and perform CRUD operations. (2 points)</p>
+<p>SQLite Database file is included within the project folder (3 points)</p>
+
 <h1>Assignment 1</h1>
 
 <h2>Team Name</h2>
