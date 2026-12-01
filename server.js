@@ -44,34 +44,41 @@ app.post("/review", (req, res) => {
 })
 
 // External podcast API route
-app.get("/api/search", async (req, res) => {
+const podcastIndexApi = require('podcast-index-api')
 
-    const term = req.query.term;
+const api = podcastIndexApi(
+    process.env.XXJFBBAAHNV8VJCZLSW5,
+    process.env.L9BZs$C$KkJ9nX4zA9^TMhSFR7jzwhX^82fvmbPt,
+    'podlog/1.0 (https://podlog.com)', // your own User-Agent
+)
 
-    if (!term) {
-        return res.status(400).json({
-            error: "Search term is required"
-        });
-    }
+async function main() {
+    const { feeds } = await api.searchByTerm('Serial')
+    console.log(feeds[0].title)
+}
 
-    try {
-        const response = await fetch(
-            `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&entity=podcast&limit=10`
-        );
+main().catch(console.error)
 
-        if (!response.ok) {
-            throw new Error("API request failed");
-        }
+import podcastIndexApi from 'podcast-index-api'
 
-        const data = await response.json();
-        res.json(data.results);
+const api = podcastIndexApi(XXJFBBAAHNV8VJCZLSW5, L9BZs$C$KkJ9nX4zA9^TMhSFR7jzwhX^82fvmbPt, 'podlog/1.0 (https://podlog.com)')
 
-    } catch (error) {
-        res.status(502).json({
-            error: "Unable to retrieve podcasts"
-        });
-    }
-});
+// the error class is available on the default import:
+const { PodcastIndexError } = podcastIndexApi
+
+// async / await
+const results = await api.searchByTerm('Serial')
+
+// or with .then()
+api.searchByTerm('Serial').then((results) => {
+    console.log(results)
+})
+
+// I have no idea if the API implementation is done yet or not I'm going to check back later -AK
+
+
+
+
 
 // Podcast categories
 app.post("/library", async (req, res, next) => {
