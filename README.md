@@ -28,7 +28,7 @@ app.use(express.urlencoded({ extended: true }));
 <h2>Team Name</h2>
 <p>The MupGits</p>
 
-<h2>Name of Application</h2
+<h2>Name of Application</h2>
 <p>PodLog</p>
 
 
@@ -65,7 +65,7 @@ app.use(express.urlencoded({ extended: true }));
 
 <h2>Tools/Software</h2>
 <ul>
-  <li>API: <a href="https://podcastindex-org.github.io/docs-api/?ref=dr-pa&utm_source=public-apis-website&utm_medium=referral#overview--overview" target="_blank">Podcast Index</a></li>
+  <li>API: <a href="https://performance-partners.apple.com/home" target="_blank">iTunes Podcast API</a></li>
   <li>Claude Pro</li>
   <li>Git</li>
   <li>Visual Studio Code</li>
