@@ -1,82 +1,147 @@
-const path = require('path');
-const sqlite3 = require('sqlite3').verbose(); // npm install sqlite3
+const path = require("path");
+const sqlite3 = require("sqlite3").verbose();
 
-// CRUD functionality for SQLite database
+const dbPath = path.resolve(__dirname, "podlog.sqlite");
+const db = new sqlite3.Database(dbPath);
 
-// Create
-function addListeningEntry(entry) {
+// Initialize the SQLite database.
+function initializeDatabase() {
     return new Promise((resolve, reject) => {
-        const dbPath = path.resolve(__dirname, 'listening_entries.db');
-        const db = new sqlite3.Database(dbPath);
-        
-        const query = `INSERT INTO listening_entries (title, artist, album, date_listened) VALUES (?, ?, ?, ?)`;
-        db.run(query, [entry.title, entry.artist, entry.album, entry.date_listened], function (err) {
-            db.close();
-            if (err) {
-                reject(err);
-            } else {
-                resolve({ id: this.lastID, ...entry });
-            }
-        });
-    });
-}
+        const query = `
+            CREATE TABLE IF NOT EXISTS listening_entries (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                collection_id INTEGER NOT NULL,
+                title TEXT NOT NULL,
+                artist TEXT,
+                artwork_url TEXT,
+                status TEXT NOT NULL DEFAULT 'listening',
+                rating INTEGER,
+                review TEXT,
+                created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+                updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+                UNIQUE(collection_id)
+            )
+        `;
 
-// Retrieve
-function getListeningEntries() {
-    return new Promise((resolve, reject) => {
-        const dbPath = path.resolve(__dirname, 'listening_entries.db');
-        const db = new sqlite3.Database(dbPath);
-        
-        const query = `SELECT * FROM listening_entries`;
-        db.all(query, (err, rows) => {
-            db.close();
-            if (err) {
-                reject(err);
-            } else {
-                resolve(rows);
-            }
-        });
-    });
-}
-
-// Retrieve one
-function getListeningEntryById(id) {
-    return new Promise((resolve, reject) => {
-        const dbPath = path.resolve(__dirname, 'listening_entries.db');
-        const db = new sqlite3.Database(dbPath);
-
-        const query = `SELECT * FROM listening_entries WHERE id = ?`;
-        db.run(query, [id], function (err) {
-            db.close();
-            if (err) {
-                reject(err);
-            } else {
-                resolve({ changes: this.changes });
-            }
-        });
-    });
-}
-
-module.exports = {
-    addListeningEntry,
-    getListeningEntries,
-    getListeningEntryById,
-    deleteListeningEntry
-};
-
-// Delete
-function deleteListeningEntry(id) {
-    return new Promise((resolve, reject) => {
-        const dbPath = path.resolve(__dirname, 'listening_entries.db');
-        const db = new sqlite3.Database(dbPath);
-
-        const query = `DELETE FROM listening_entries WHERE id = ?`;
-        db.run(query, [id], (err) => {
-            if (err) {
-                reject(err);
+        db.run(query, (error) => {
+            if (error) {
+                reject(error);
             } else {
                 resolve();
             }
         });
     });
 }
+
+// Create
+function addListeningEntry(entry) {
+    return new Promise((resolve, reject) => {
+        const query = `
+            INSERT INTO listening_entries
+            (collection_id, title, artist, artwork_url, status, rating, review)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+        `;
+
+        db.run(
+            query,
+            [
+                entry.collection_id,
+                entry.title,
+                entry.artist,
+                entry.artwork_url,
+                entry.status || "listening",
+                entry.rating,
+                entry.review
+            ],
+            function (error) {
+                if (error) {
+                    reject(error);
+                } else {
+                    resolve({ id: this.lastID, ...entry });
+                }
+            }
+        );
+    });
+}
+
+// Retrieve
+function getListeningEntries() {
+    return new Promise((resolve, reject) => {
+        db.all(
+            "SELECT * FROM listening_entries ORDER BY updated_at DESC",
+            (error, rows) => {
+                if (error) {
+                    reject(error);
+                } else {
+                    resolve(rows);
+                }
+            }
+        );
+    });
+}
+
+// Retrieve one
+function getListeningEntryById(id) {
+    return new Promise((resolve, reject) => {
+        db.get(
+            "SELECT * FROM listening_entries WHERE id = ?",
+            [id],
+            (error, row) => {
+                if (error) {
+                    reject(error);
+                } else {
+                    resolve(row);
+                }
+            }
+        );
+    });
+}
+
+// Update
+function updateListeningEntry(id, updates) {
+    return new Promise((resolve, reject) => {
+        const query = `
+            UPDATE listening_entries
+            SET status = ?, rating = ?, review = ?, updated_at = CURRENT_TIMESTAMP
+            WHERE id = ?
+        `;
+
+        db.run(
+            query,
+            [updates.status, updates.rating, updates.review, id],
+            function (error) {
+                if (error) {
+                    reject(error);
+                } else {
+                    resolve({ id: Number(id), changes: this.changes });
+                }
+            }
+        );
+    });
+}
+
+// Delete
+function deleteListeningEntry(id) {
+    return new Promise((resolve, reject) => {
+        db.run(
+            "DELETE FROM listening_entries WHERE id = ?",
+            [id],
+            function (error) {
+                if (error) {
+                    reject(error);
+                } else {
+                    resolve({ changes: this.changes });
+                }
+            }
+        );
+    });
+}
+
+module.exports = {
+    initializeDatabase,
+    addListeningEntry,
+    getListeningEntries,
+    getListeningEntryById,
+    updateListeningEntry,
+    deleteListeningEntry
+};

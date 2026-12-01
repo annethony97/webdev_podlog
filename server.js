@@ -1,5 +1,6 @@
 const express = require("express");
 const path = require("path");
+const db = require("./database");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -29,17 +30,18 @@ app.get("/search", (req, res) => {
     res.render("search");
 });
 
-app.get("/profile", (req, res) => {
-    res.render("profile");
+app.get("/profile", async (req, res, next) => {
+    try {
+        const entries = await db.getListeningEntries();
+        res.render("profile", { entries });
+    } catch (error) {
+        next(error);
+    }
 });
 
 app.post("/review", (req, res) => {
     res.send("Review added to your profile.");
 })
-
-app.listen(PORT, () => {
-    console.log(`PodLog running on http://localhost:${PORT}`);
-});
 
 // External podcast API route
 app.get("/api/search", async (req, res) => {
@@ -62,20 +64,7 @@ app.get("/api/search", async (req, res) => {
         }
 
         const data = await response.json();
-
-        // add specific podcast categories here (title, production, genre, etc)
-        app.post("/library", (req, res) => {
-            db.addListeningEntry(
-                req.body.collectionId,
-                req.body.title,
-                req.body.artist,
-                req.body.artworkUrl,
-                req.body.status,
-                req.body.rating,
-                req.body.review
-        );
-    res.redirect("/profile");
-});
+        res.json(data.results);
 
     } catch (error) {
         res.status(502).json({
@@ -83,6 +72,59 @@ app.get("/api/search", async (req, res) => {
         });
     }
 });
+
+// Podcast categories
+app.post("/library", async (req, res, next) => {
+    try {
+        await db.addListeningEntry({
+            collection_id: req.body.collection_id,
+            title: req.body.title,
+            artist: req.body.artist,
+            artwork_url: req.body.artwork_url,
+            status: req.body.status,
+            rating: req.body.rating,
+            review: req.body.review
+        });
+        res.redirect("/profile");
+    } catch (error) {
+        next(error);
+    }
+});
+
+// Update and Delete routes
+app.post("/library/:id/update", async (req, res, next) => {
+    try {
+        await db.updateListeningEntry(req.params.id, {
+            status: req.body.status,
+            rating: req.body.rating,
+            review: req.body.review
+        });
+        res.redirect("/profile");
+    } catch (error) {
+        next(error);
+    }
+});
+
+app.post("/library/:id/delete", async (req, res, next) => {
+    try {
+        await db.deleteListeningEntry(req.params.id);
+        res.redirect("/profile");
+    } catch (error) {
+        next(error);
+    }
+});
+
+// Error handling middleware
+db.initializeDatabase()
+    .then(() => {
+        app.listen(PORT, () => {
+            console.log(`PodLog running on http://localhost:${PORT}`);
+        });
+    })
+    .catch((error) => {
+        console.error("Unable to initialize SQLite database:", error);
+        process.exit(1);
+    });
 
 
 
