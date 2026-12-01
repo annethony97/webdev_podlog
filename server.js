@@ -10,6 +10,8 @@ app.use(express.static(path.join(__dirname, "public")));
 // View templating engine: EJS, templates in /pages
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "pages"));
+app.use(express.static("public"));
+app.set("pages", "./pages");
 
 // parse application/json
 app.use(express.json());
@@ -30,6 +32,10 @@ app.get("/search", (req, res) => {
 app.get("/profile", (req, res) => {
     res.render("profile");
 });
+
+app.post("/review", (req, res) => {
+    res.send("Review added to your profile.");
+})
 
 app.listen(PORT, () => {
     console.log(`PodLog running on http://localhost:${PORT}`);
@@ -66,13 +72,5 @@ app.get("/api/search", async (req, res) => {
     }
 });
 
-
-// Configuring middleware
-app.use(express.static("public"));
-app.set("view engine", "ejs");
-app.set("pages", "./pages");
-
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
 
 
