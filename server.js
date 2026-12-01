@@ -64,6 +64,18 @@ app.get("/api/search", async (req, res) => {
         const data = await response.json();
 
         // add specific podcast categories here (title, production, genre, etc)
+        app.post("/library", (req, res) => {
+    db.addListeningEntry(
+        req.body.collectionId,
+        req.body.title,
+        req.body.artist,
+        req.body.artworkUrl,
+        req.body.status,
+        req.body.rating,
+        req.body.review
+    );
+    res.redirect("/profile");
+});
 
     } catch (error) {
         res.status(502).json({
