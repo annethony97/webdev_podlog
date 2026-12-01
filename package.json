@@ -1,1 +1,25 @@
-
+{
+  "name": "webdev_podlog",
+  "version": "1.0.0",
+  "description": "<h2>Assignment 2 - Express Routing + CRUD Operations using SQLite Database.</h2> <h3>Deliverable 3 - Routing and Middleware configuration (15 Points)</h3> <p>For this deliverable, you will focus on implementing the necessary middleware needed to configure and route your application. Feel free to refer back to the node.js presentation for code samples and an explanation of concepts.</p>",
+  "main": "database.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/annethony97/webdev_podlog.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/annethony97/webdev_podlog/issues"
+  },
+  "homepage": "https://github.com/annethony97/webdev_podlog#readme",
+  "dependencies": {
+    "ejs": "^7.0.2"
+  }
+}
