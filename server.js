@@ -5,6 +5,25 @@ const db = require("./database");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+const podcastIndexApi = require('podcast-index-api');
+
+const api = podcastIndexApi(
+  'JMJFEWBPANR7CGNY7XAV',
+  '9fV7geJ9vtGJTsKHvK$AbwGPxfs9uW9q#Zan3ukm',
+  'webdev_podlog/1.0 (https://github.com/annethony97/webdev_podlog)'
+);
+
+
+async function main() {
+    const { feeds } = await api.searchByTerm('Planet Money')
+    console.log(feeds[0].title)
+    console.log(feeds[0].author)
+    console.log(feeds[0].image)
+}
+
+main().catch(console.error)
+
+
 // Static files (images, PDFs, CSS) served from /public
 app.use(express.static(path.join(__dirname, "public")));
 
@@ -42,43 +61,6 @@ app.get("/profile", async (req, res, next) => {
 app.post("/review", (req, res) => {
     res.send("Review added to your profile.");
 })
-
-// External podcast API route
-const podcastIndexApi = require('podcast-index-api')
-
-const api = podcastIndexApi(
-    process.env.XXJFBBAAHNV8VJCZLSW5,
-    process.env.L9BZs$C$KkJ9nX4zA9^TMhSFR7jzwhX^82fvmbPt,
-    'podlog/1.0 (https://podlog.com)', // your own User-Agent
-)
-
-async function main() {
-    const { feeds } = await api.searchByTerm('Serial')
-    console.log(feeds[0].title)
-}
-
-main().catch(console.error)
-
-import podcastIndexApi from 'podcast-index-api'
-
-const api = podcastIndexApi(XXJFBBAAHNV8VJCZLSW5, L9BZs$C$KkJ9nX4zA9^TMhSFR7jzwhX^82fvmbPt, 'podlog/1.0 (https://podlog.com)')
-
-// the error class is available on the default import:
-const { PodcastIndexError } = podcastIndexApi
-
-// async / await
-const results = await api.searchByTerm('Serial')
-
-// or with .then()
-api.searchByTerm('Serial').then((results) => {
-    console.log(results)
-})
-
-// I have no idea if the API implementation is done yet or not I'm going to check back later -AK
-
-
-
-
 
 // Podcast categories
 app.post("/library", async (req, res, next) => {
