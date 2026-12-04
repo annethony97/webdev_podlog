@@ -1,12 +1,32 @@
 <!DOCTYPE html>
 <html>
-<head><title>Articles</title></head>
+<head><title>My Profile</title></head>
 <body>
-   
+    <a href="/">Home</a>
+    <h1>My Podcasts</h1>
+    <% entries.forEach(entry => { %>
+        <div>
+            <img src="<%= entry.artwork_url %>" width="100">
+            <h3><%= entry.title %></h3>
+            <p><%= entry.artist %></p>
+            <p>Status: <%= entry.status %> | Rating: <%= entry.rating %></p>
+            <p><%= entry.review %></p>
 
+            <form action="/library/<%= entry.id %>/update" method="POST">
+                <select name="status">
+                    <option value="listening">Listening</option>
+                    <option value="finished">Finished</option>
+                </select>
+                <input type="number" name="rating" min="1" max="5" value="<%= entry.rating %>">
+                <input name="review" value="<%= entry.review %>">
+                <button>Update</button>
+            </form>
 
-
-    
+            <form action="/library/<%= entry.id %>/delete" method="POST">
+                <button>Delete</button>
+            </form>
+        </div>
+        <hr>
+    <% }) %>
 </body>
 </html>
-

@@ -23,8 +23,6 @@ async function main() {
 
 main().catch(console.error)
 
-  
-
 
 
 // Static files (images, PDFs, CSS) served from /public
@@ -51,13 +49,25 @@ app.get("/", (req, res) => {
 });
 
 
-
-app.get("/search", (req, res) => {
-
-      res.render("search");
-
+app.get("/search", async (req, res, next) => {
+    try {
+        const q = req.query.q || "Planet Money";
+        const { feeds } = await api.searchByTerm(q);
+        res.render("search", { feeds, q });
+    } catch (error) {
+        next(error);
+    }
 });
 
+app.get("/api/search", async (req, res, next) => {
+    try {
+        const q = req.query.q || "Planet Money";
+        const { feeds } = await api.searchByTerm(q);
+        res.json(feeds);
+    } catch (error) {
+        next(error);
+    }
+});
 
 // Linked to aticles.ejs, see Article.ejs for html that links to get request. 
 app.get("/articles", (req, res) => {
