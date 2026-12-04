@@ -23,6 +23,9 @@ async function main() {
 
 main().catch(console.error)
 
+  
+
+
 
 // Static files (images, PDFs, CSS) served from /public
 app.use(express.static(path.join(__dirname, "public")));
@@ -42,11 +45,36 @@ app.use(express.urlencoded({ extended: true }));
 // Routes
 // Three routes that accept data
 app.get("/", (req, res) => {
+
+
     res.render("landingpage");
 });
 
+
+
 app.get("/search", (req, res) => {
-    res.render("search");
+
+      res.render("search");
+
+});
+
+
+// Linked to aticles.ejs, see Article.ejs for html that links to get request. 
+app.get("/articles", (req, res) => {
+    const articles = [
+    {
+        id: 1,
+        title: "Welcome to the Articles Page!",
+        content: "Here are example articles based on our highlighted pocasts. One of them is related to money... "
+    },
+    {
+        id: 2,
+        title: "Looks like we haven't got much in terms of searching yet... ",
+        content: "Thanks for checking out our page and everything, we are working hard on it! Please look for updates in the future."
+    },
+]
+
+    res.render("articles", { articles });
 });
 
 app.get("/profile", async (req, res, next) => {
@@ -59,26 +87,12 @@ app.get("/profile", async (req, res, next) => {
 });
 
 app.post("/review", (req, res) => {
-    res.send("Review added to your profile.");
+
+    res.send("Review added to your profile. CHANGE 1");
 })
 
 // Podcast categories
-app.post("/library", async (req, res, next) => {
-    try {
-        await db.addListeningEntry({
-            collection_id: req.body.collection_id,
-            title: req.body.title,
-            artist: req.body.artist,
-            artwork_url: req.body.artwork_url,
-            status: req.body.status,
-            rating: req.body.rating,
-            review: req.body.review
-        });
-        res.redirect("/profile");
-    } catch (error) {
-        next(error);
-    }
-});
+
 
 // Update and Delete routes
 app.post("/library/:id/update", async (req, res, next) => {

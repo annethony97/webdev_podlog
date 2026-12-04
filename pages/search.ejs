@@ -1,9 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
-    <meta name="description" content="Search page for finding podcasts in our library and add to your profile.">  
-    <title>PodLog - Search Page</title>
-</head>
+<html>
+<head><title>Search</title></head>
 <body>
+    <a href="/">Home</a>
+
+    <form action="/search" method="GET">
+        <input name="q" value="<%= q %>">
+        <button>Search</button>
+    </form>
+
+    <% feeds.forEach(feed => { %>
+        <h3><%= feed.title %></h3>
+        <p><%= feed.author %></p>
+        <img src="<%= feed.image %>" width="100">
+    <% }) %>
+</body>
+</html>
