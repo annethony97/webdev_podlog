@@ -58,7 +58,7 @@ app.get("/search", async (req, res, next) => {
         next(error);
     }
 });
-
+//api get 
 app.get("/api/search", async (req, res, next) => {
     try {
         const q = req.query.q || "Planet Money";
@@ -100,9 +100,6 @@ app.post("/review", (req, res) => {
 
     res.send("Review added to your profile. CHANGE 1");
 })
-
-// Podcast categories
-
 
 // Update and Delete routes
 app.post("/library/:id/update", async (req, res, next) => {
