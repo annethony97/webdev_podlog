@@ -1,1 +1,12 @@
+//Font
+h1, h2, h3 {
+    font-family: 'Calistoga', serif;
+}
 
+body {
+    font-family: Arial, sans-serif;
+}
+
+button, input, select {
+    font-family: inherit;
+}
