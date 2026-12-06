@@ -4,6 +4,9 @@ h1, h2, h3 {
 }
 
 body {
+    background-color: #FDF4D1;
+    font-family: 'Calistoga', serif;
+}
     font-family: Arial, sans-serif;
 }
 
