@@ -7,30 +7,45 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Search for podcasts and discover new content.">
     <link href="https://fonts.googleapis.com/css2?family=Calistoga&display=swap" rel="stylesheet">
-
     <link rel="stylesheet" href="/style.css">
 </head>
-<body>
-    <a href="/">Search</a>
-    <header>
-        <h1>PodLog</h1>
-        <img src="public/images/mic.png" alt="Microphone" width="50">
+<body class="search-page">
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="PodLog home">
+            <h1>PodLog</h1>
+            <img src="/images/mic.png" alt="" class="brand-mic">
+        </a>
+        <nav class="primary-nav" aria-label="Primary navigation">
+            <a class="active" href="/search">Search</a>
+            <a href="/profile">Profile</a>
+        </nav>
     </header>
-    <nav>
-        <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/profile">Profile</a></li>
-        </ul>
-    </nav>
-    <form action="/search" method="GET">
-        <input name="q" value="<%= q %>">
-        <button>Search</button>
-    </form>
 
-    <% feeds.forEach(feed => { %>
-        <h3><%= feed.title %></h3>
-        <p><%= feed.author %></p>
-        <img src="<%= feed.image %>" width="100">
-    <% }) %>
+    <main class="search-content">
+        <div class="search-stripes" aria-hidden="true">
+            <span class="stripe teal"></span>
+            <span class="stripe dark-red"></span>
+            <span class="stripe red"></span>
+            <span class="stripe cream"></span>
+            <span class="stripe yellow"></span>
+        </div>
+
+        <form class="search-form" action="/search" method="GET" role="search">
+            <label class="search-label" for="podcast-search">Search PodLog</label>
+            <span class="search-icon" aria-hidden="true"></span>
+            <input id="podcast-search" name="q" value="<%= q %>" placeholder="Search for Podcasts, Episodes, Guests, etc">
+            <button type="submit" aria-label="Search">Search</button>
+        </form>
+
+        <section class="search-results" aria-label="Search results">
+            <% feeds.forEach(feed => { %>
+                <article class="podcast-result">
+                    <img src="<%= feed.image %>" alt="">
+                    <h3><%= feed.title %></h3>
+                    <p><%= feed.author %></p>
+                </article>
+            <% }) %>
+        </section>
+    </main>
 </body>
 </html>
