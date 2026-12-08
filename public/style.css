@@ -1,12 +1,11 @@
-//Font
+/* Font */
 h1, h2, h3 {
     font-family: 'Calistoga', serif;
 }
 
-body {
+.body {
     background-color: #FDF4D1;
     font-family: 'Calistoga', serif;
-}
     font-family: Arial, sans-serif;
 }
 
@@ -14,10 +13,9 @@ button, input, select {
     font-family: inherit;
 }
 
-//Search Yellow Hex Code
-    #FFAF00
-//PodLog Logo Color Hex Code
-    #D34A24
-//Arrow Red Hex Code 
-    #992800
-//
+/* Search Yellow Hex Code 
+   #FFAF00 */
+/* PodLog Logo Color Hex Code 
+   #D34A24 */
+/* Arrow Red Hex Code
+   #992800 */
