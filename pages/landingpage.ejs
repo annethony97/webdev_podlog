@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <title>PodLog</title>
     <meta charset="UTF-8">
@@ -10,7 +10,55 @@
 
     <link rel="stylesheet" href="/style.css">
 </head>
+<body class="dashboard-page">
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="PodLog home">
+            <h1>PodLog</h1>
+            <img src="/images/mic.png" alt="" class="brand-mic">
+        </a>
+        <nav class="primary-nav" aria-label="Primary navigation">
+            <a href="/search">Search</a>
+            <a href="/profile">Profile</a>
+        </nav>
+    </header>
 
+    <main class="dashboard-content">
+        <section class="dashboard-section" aria-labelledby="friends-heading">
+            <h2 id="friends-heading">What Your Friends Have Been Listening To</h2>
+            <% if (friendsFeeds.length) { %>
+                <div class="podcast-rail">
+                    <% friendsFeeds.forEach(feed => { %>
+                        <article class="dashboard-podcast">
+                            <img src="<%= feed.image %>" alt="<%= feed.title %> cover art">
+                            <h3><%= feed.title %></h3>
+                            <p><%= feed.author %></p>
+                        </article>
+                    <% }) %>
+                </div>
+                <span class="rail-arrow" aria-hidden="true"></span>
+            <% } else { %>
+                <p class="empty-state">Connect with your friends to see their podcasts!</p>
+            <% } %>
+        </section>
+
+        <section class="dashboard-section" aria-labelledby="episodes-heading">
+            <h2 id="episodes-heading">New Episodes From Your Followed Podcasts</h2>
+            <% if (newEpisodeFeeds.length) { %>
+                <div class="podcast-rail">
+                    <% newEpisodeFeeds.forEach(feed => { %>
+                        <article class="dashboard-podcast">
+                            <img src="<%= feed.image %>" alt="<%= feed.title %> cover art">
+                            <h3><%= feed.title %></h3>
+                            <p><%= feed.author %></p>
+                        </article>
+                    <% }) %>
+                </div>
+                <span class="rail-arrow" aria-hidden="true"></span>
+            <% } else { %>
+                <p class="empty-state">Log some podcasts to see new content!</p>
+            <% } %>
+        </section>
+    </main>
 </body>
 </html>
 

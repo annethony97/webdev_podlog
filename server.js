@@ -42,10 +42,17 @@ app.use(express.urlencoded({ extended: true }));
 
 // Routes
 // Three routes that accept data
-app.get("/", (req, res) => {
-
-
-    res.render("landingpage");
+app.get("/", async (req, res, next) => {
+    try {
+        const { feeds } = await api.searchByTerm("Planet Money");
+        const dashboardFeeds = feeds.slice(0, 4);
+        res.render("landingpage", {
+            friendsFeeds: dashboardFeeds,
+            newEpisodeFeeds: dashboardFeeds
+        });
+    } catch (error) {
+        next(error);
+    }
 });
 
 

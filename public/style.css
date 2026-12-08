@@ -283,3 +283,202 @@ button, input, select {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+
+/* FRIENDS DASHBOARD */
+.dashboard-page {
+    min-height: 100vh;
+    margin: 0;
+    background: #FFF4CC;
+    color: #111;
+    font-family: Arial, sans-serif;
+}
+
+.dashboard-page .site-header {
+    min-height: 150px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 20px 40px;
+}
+
+.dashboard-page .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #D34A24;
+    text-decoration: none;
+}
+
+.dashboard-page .brand h1 {
+    margin: 0;
+    font-size: 54px;
+    line-height: 1;
+}
+
+.dashboard-page .brand-mic {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+}
+
+.dashboard-page .primary-nav {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    padding-top: 20px;
+}
+
+.dashboard-page .primary-nav a {
+    color: #992800;
+    font-size: 22px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.dashboard-content {
+    padding: 0 5.5% 56px;
+}
+
+.dashboard-section {
+    position: relative;
+    margin-bottom: 48px;
+}
+
+.dashboard-section h2 {
+    margin: 0;
+    padding: 10px 24px;
+    background: #FFAF00;
+    font-family: Arial, sans-serif;
+    font-size: clamp(20px, 2.2vw, 30px);
+    font-weight: 800;
+}
+
+.podcast-rail {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: start;
+    gap: 28px;
+    padding: 48px 80px 18px 24px;
+}
+
+.dashboard-podcast {
+    min-width: 0;
+    text-align: center;
+}
+
+.dashboard-podcast img {
+    display: block;
+    width: min(100%, 210px);
+    aspect-ratio: 1;
+    margin: 0 auto 14px;
+    object-fit: cover;
+    border: 8px solid #992800;
+}
+
+.dashboard-podcast h3 {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.25;
+}
+
+.dashboard-podcast p {
+    margin: 7px 0 0;
+    color: #992800;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.rail-arrow {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 74px;
+    height: 32px;
+    background: #992800;
+    transform: translateY(8px);
+}
+
+.rail-arrow::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: -1px;
+    border-top: 37px solid transparent;
+    border-bottom: 37px solid transparent;
+    border-left: 40px solid #992800;
+    transform: translateY(-50%);
+}
+
+.empty-state {
+    margin: 0;
+    padding: 52px 24px;
+    color: #992800;
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+    .dashboard-page .site-header {
+        min-height: 110px;
+        padding: 20px;
+    }
+
+    .dashboard-page .brand h1 {
+        font-size: 38px;
+    }
+
+    .dashboard-page .brand-mic {
+        width: 40px;
+        height: 40px;
+    }
+
+    .dashboard-page .primary-nav {
+        gap: 18px;
+        padding-top: 10px;
+    }
+
+    .dashboard-page .primary-nav a {
+        font-size: 17px;
+    }
+
+    .dashboard-content {
+        padding: 0 20px 40px;
+    }
+
+    .dashboard-section {
+        margin-bottom: 32px;
+    }
+
+    .dashboard-section h2 {
+        padding: 10px 14px;
+    }
+
+    .podcast-rail {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 16px;
+        padding: 30px 0 18px;
+    }
+
+    .dashboard-podcast img {
+        border-width: 5px;
+    }
+
+    .dashboard-podcast h3 {
+        font-size: 15px;
+    }
+
+    .dashboard-podcast p {
+        font-size: 13px;
+    }
+
+    .rail-arrow {
+        display: none;
+    }
+
+    .empty-state {
+        padding: 36px 12px;
+        font-size: 17px;
+    }
+}
