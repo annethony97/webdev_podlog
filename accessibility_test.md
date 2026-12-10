@@ -108,64 +108,53 @@ Updated Landing Page
 
 | Check | Result |
 |---|---|
-| Lighthouse accessibility score | |
-| Lighthouse failed audits | |
-| WAVE errors | |
-| WAVE contrast errors | |
-| WAVE alerts | |
-| HTML validator errors | |
-| Keyboard test (notes) | |
-| 200% zoom and 320px test (notes) | |
+| Lighthouse accessibility score | 100 |
+| Lighthouse failed audits | 0 |
+| WAVE errors | 0 |
+| WAVE contrast errors | 0 |
+| WAVE alerts | 0 |
+| HTML validator errors | 0 |
+| Keyboard test (notes) |Pass |
+| 200% zoom and 320px test (notes) | Pass |
 
-Contrast pairs checked
+Contrast pairs Re- checked
 
 | Text color | Background color | Ratio | Pass or fail (4.5:1 normal, 3:1 large) |
 |---|---|---|---|
-| | | | |
-| | | | |
-| | | | |
+| 992800 (PodLog Logo Text)| FDF4D1 |7.16 | Pass|
+
 
 Updated Search
 
 | Check | Result |
 |---|---|
-| Lighthouse accessibility score | |
-| Lighthouse failed audits | |
-| WAVE errors | |
-| WAVE contrast errors | |
-| WAVE alerts | |
-| HTML validator errors | |
-| Keyboard test (notes) | |
-| 200% zoom and 320px test (notes) | |
+| Lighthouse accessibility score | 100 |
+| Lighthouse failed audits | 0 |
+| WAVE errors | 0 |
+| WAVE contrast errors | 0 |
+| WAVE alerts | 0 |
+| HTML validator errors | 0 |
+| Keyboard test (notes) |Pass |
+| 200% zoom and 320px test (notes) |Pass |
 
 Contrast pairs checked
-
-| Text color | Background color | Ratio | Pass or fail (4.5:1 normal, 3:1 large) |
-|---|---|---|---|
-| | | | |
-| | | | |
-| | | | |
+- Errors removed, no retest needed
 
 Updated Profile
 
 | Check | Result |
 |---|---|
-| Lighthouse accessibility score | |
-| Lighthouse failed audits | |
-| WAVE errors | |
-| WAVE contrast errors | |
-| WAVE alerts | |
-| HTML validator errors | |
-| Keyboard test (notes) | |
-| 200% zoom and 320px test (notes) | |
+| Lighthouse accessibility score | 100 |
+| Lighthouse failed audits | 0 |
+| WAVE errors | 0 |
+| WAVE contrast errors | 0 |
+| WAVE alerts | 4, but are unvalid for funtion|
+| HTML validator errors | 0 |
+| Keyboard test (notes) | Pass |
+| 200% zoom and 320px test (notes) | Pass|
 
 Contrast pairs checked
-
-| Text color | Background color | Ratio | Pass or fail (4.5:1 normal, 3:1 large) |
-|---|---|---|---|
-| | | | |
-| | | | |
-| | | | |
+-  No changes made
 
 ARIA notes 
 |---|
