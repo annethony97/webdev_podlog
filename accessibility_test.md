@@ -169,6 +169,15 @@ Contrast pairs checked
 
 ARIA notes 
 |---|
-| |
+| Header: Primary Navigation aria label|
+| Home: Aria labelled by for recommendations and trending podcasts|
+| Home: Aria hidden for both podcast sliders |
+| Profile: "No podcast cover art available" aria label"|
+| Profile: Rating score aria label|
+| Profile: Aria labelled by for profile name, favorites, and recently logged podcasts|
+| Profile: Aria hidden for star elements in podcast rating |
+| Search: "Search for podcasts by title" aria label for placeholder text|
+| Search: aria label for search button|
+| Search: aria hidden for background stripes and search icon (magnifying glass)|
 
 

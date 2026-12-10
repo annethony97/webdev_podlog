@@ -15,8 +15,8 @@
    <%- include('partials/header', { current: 'home' }) %>
 
     <main class="dashboard-content">
-        <section class="dashboard-section" aria-labelledby="friends-heading">
-            <h1 id="friends-heading">Trending Podcasts</h1>
+        <section class="dashboard-section" aria-labelledby="trending-heading">
+            <h1 id="trending-heading">Trending Podcasts</h1>
             <% if (friendsFeeds.length) { %>
                 <div class="podcast-rail-window">
                     <div class="podcast-rail">
@@ -45,8 +45,8 @@
             <% } %>
         </section>
 
-        <section class="dashboard-section" aria-labelledby="episodes-heading">
-            <h1 id="episodes-heading">We Think You May Like These Podcasts!</h1>
+        <section class="dashboard-section" aria-labelledby="recommendations-heading">
+            <h1 id="recommendations-heading">We Think You May Like These Podcasts!</h1>
             <% if (newEpisodeFeeds.length) { %>
                 <div class="podcast-rail-window">
                     <div class="podcast-rail">
