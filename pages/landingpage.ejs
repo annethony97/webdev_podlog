@@ -11,16 +11,7 @@
     <link rel="stylesheet" href="/style.css">
 </head>
 <body class="dashboard-page">
-    <header class="site-header">
-        <a class="brand" href="/" aria-label="PodLog home">
-            <h1>PodLog</h1>
-            <img src="/images/mic.png" alt="" class="brand-mic">
-        </a>
-        <nav class="primary-nav" aria-label="Primary navigation">
-            <a href="/search">Search</a>
-            <a href="/profile">Profile</a>
-        </nav>
-    </header>
+   <%- include('partials/header', { current: 'home' }) %>
 
     <main class="dashboard-content">
         <section class="dashboard-section" aria-labelledby="friends-heading">
