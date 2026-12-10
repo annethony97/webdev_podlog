@@ -393,7 +393,7 @@ button, input, select {
     margin-bottom: 48px;
 }
 
-.dashboard-section h2 {
+.dashboard-section > h1 {
     margin: 0;
     padding: 10px 24px;
     background: #FFAF00;
@@ -438,6 +438,7 @@ button, input, select {
     border: 8px solid #992800;
 }
 
+.dashboard-podcast h2,
 .dashboard-podcast h3 {
     margin: 0;
     font-family: Arial, sans-serif;
@@ -499,7 +500,7 @@ button, input, select {
         margin-bottom: 32px;
     }
 
-    .dashboard-section h2 {
+    .dashboard-section > h1 {
         padding: 10px 14px;
     }
 
@@ -516,6 +517,7 @@ button, input, select {
         border-width: 5px;
     }
 
+    .dashboard-podcast h2,
     .dashboard-podcast h3 {
         font-size: 15px;
     }
