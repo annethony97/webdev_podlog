@@ -20,3 +20,9 @@ Adapted from the Friends Dashboard page in wireframe
 Command: now create the Friends dashboard page from the wireframe into landingpage.ejs. where it says "Podcasts," draw podcast titles, studios, and images from the API and if there is no content, put the message "Connect with your friends to see their podcasts!" under "What Your Friends Have Been Listening To", and "Log some podcasts to see new content!" on "New Episodes from Your Followed Podcasts." Ask me before implementing anything.
     AI changed our stylesheet and landingpage.ejs to match stylings reviewed in wireframe. Accepted changes.
     Did suggest back-end adjustment in server.js, lines 45-56, so that this page properly pulled from API data.
+
+// Profile Page
+VS Code Agent
+Adapted from Wireframe
+Command: Build a profile page based on the page 5 on the wireframe (where it says Display Name) - users should see their profile picture and username on the main page and any podcasts they add to their page. Ask me before implementing any changes.
+    Updated the page, added placeholder elements (profile picture, username, bio, follower counts, etc).
