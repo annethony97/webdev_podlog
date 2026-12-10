@@ -14,6 +14,9 @@ Command: Apply some styling to the Search page according to the Search page wire
 Command: on the Search page, it always defaults to the podcast "Planet Money." Can this be randomized or better yet, keep the placeholder text in the search bar default and instead randomize a list of "popular" podcasts beneath until a user inputs a search query?
     Search page now default displays placeholder text, doesn't add in "Planet Money," and now scrolls "popular" podcasts below as a default state. Also included headings for states where a search has no matches and when search results return. Accepted changes.
 
+Command: can you improve the color contrast when you search for podcasts against the stripes in the background? Add solid cards to the back of each result but keep the stripes in the background
+    Increased color contrast by adding light colored cards behind each podcast result. The background design with the stripes still shows up. Accepted changes.
+
 
 // Landing/Home Page
 VS Code Agent

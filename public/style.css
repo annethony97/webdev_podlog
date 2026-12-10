@@ -13,6 +13,10 @@ button, input, select {
     font-family: inherit;
 }
 
+.brand-name {
+    font-family: 'Calistoga', serif;
+}
+
 /* Search Yellow Hex Code 
    #FFAF00 */
 /* PodLog Logo Color Hex Code 
@@ -217,6 +221,11 @@ button, input, select {
 
 .search-page .podcast-result {
     min-width: 0;
+    padding: 16px;
+    border: 2px solid #992800;
+    border-radius: 14px;
+    background: #FFF4CC;
+    box-shadow: 0 6px 0 rgba(153, 40, 0, 0.18);
     text-align: center;
 }
 
