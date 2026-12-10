@@ -8,16 +8,7 @@
     <link rel="stylesheet" href="/style.css">
 </head>
 <body class="profile-page">
-    <header class="site-header">
-        <a class="brand" href="/" aria-label="PodLog home">
-            <h1>PodLog</h1>
-            <img src="/images/mic.png" alt="" class="brand-mic">
-        </a>
-        <nav class="primary-nav" aria-label="Primary navigation">
-            <a href="/search">Search</a>
-            <a class="active" href="/profile" aria-current="page">Profile</a>
-        </nav>
-    </header>
+    <%- include('partials/header', { current: 'profile' }) %>
 
     <main class="profile-content">
         <section class="profile-overview" aria-label="Profile information">
