@@ -201,6 +201,20 @@ button, input, select {
     margin-top: 70px;
 }
 
+.search-page .search-results-heading {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-size: clamp(24px, 3vw, 36px);
+}
+
+.search-page .search-empty {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: #992800;
+    font-weight: 700;
+}
+
 .search-page .podcast-result {
     min-width: 0;
     text-align: center;

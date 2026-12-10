@@ -35,25 +35,30 @@
         <form class="search-form" action="/search" method="GET" role="search">
             <label class="search-label" for="podcast-search">Search PodLog</label>
             <span class="search-icon" aria-hidden="true"></span>
-            <input id="podcast-search" name="q" value="<%= q %>" placeholder="Search for Podcasts, Episodes, Guests, etc">
+            <input id="podcast-search" name="q" value="<%= q %>" placeholder="Search for Podcasts Titles" aria-label="Search for podcasts by title">
             <button type="submit" aria-label="Search">Search</button>
         </form>
 
-        <section class="search-results" aria-label="Search results">
-            <% feeds.forEach(feed => { %>
-                <article class="podcast-result">
-                    <img src="<%= feed.image %>" alt="">
-                    <h3><%= feed.title %></h3>
-                    <p><%= feed.author %></p>
-                    <form class="save-podcast-form" action="/library" method="POST">
-                        <input type="hidden" name="collection_id" value="<%= feed.id %>">
-                        <input type="hidden" name="title" value="<%= feed.title %>">
-                        <input type="hidden" name="artist" value="<%= feed.author %>">
-                        <input type="hidden" name="artwork_url" value="<%= feed.image %>">
-                        <button type="submit">Add to profile</button>
-                    </form>
-                </article>
-            <% }) %>
+        <section class="search-results" aria-label="<%= q ? 'Search results' : 'Popular podcasts' %>">
+            <h2 class="search-results-heading"><%= q ? 'Search Results' : 'Popular Podcasts' %></h2>
+            <% if (feeds.length) { %>
+                <% feeds.forEach(feed => { %>
+                    <article class="podcast-result">
+                        <img src="<%= feed.image %>" alt="">
+                        <h3><%= feed.title %></h3>
+                        <p><%= feed.author %></p>
+                        <form class="save-podcast-form" action="/library" method="POST">
+                            <input type="hidden" name="collection_id" value="<%= feed.id %>">
+                            <input type="hidden" name="title" value="<%= feed.title %>">
+                            <input type="hidden" name="artist" value="<%= feed.author %>">
+                            <input type="hidden" name="artwork_url" value="<%= feed.image %>">
+                            <button type="submit">Add to profile</button>
+                        </form>
+                    </article>
+                <% }) %>
+            <% } else { %>
+                <p class="search-empty">No podcasts found.</p>
+            <% } %>
         </section>
     </main>
 </body>

@@ -66,9 +66,14 @@ app.get("/", async (req, res, next) => {
 
 app.get("/search", async (req, res, next) => {
     try {
-        const q = req.query.q || "Planet Money";
-        const { feeds } = await api.searchByTerm(q);
-        res.render("search", { feeds, q });
+        const q = typeof req.query.q === "string" ? req.query.q.trim() : "";
+        const { feeds } = q
+            ? await api.searchByTerm(q)
+            : await api.podcastsTrending(50);
+        res.render("search", {
+            feeds: q ? feeds : shuffled(feeds).slice(0, 8),
+            q
+        });
     } catch (error) {
         next(error);
     }
