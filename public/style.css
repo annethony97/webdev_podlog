@@ -413,6 +413,7 @@ button, input, select {
 .podcast-rail {
     display: flex;
     width: max-content;
+    flex-wrap: nowrap;
     animation: podcast-scroll 70s linear infinite;
 }
 
@@ -423,6 +424,7 @@ button, input, select {
 
 .podcast-rail-set {
     display: flex;
+    flex: 0 0 auto;
     align-items: start;
     gap: 28px;
     padding: 48px 28px 18px 24px;
@@ -430,6 +432,8 @@ button, input, select {
 
 .dashboard-podcast {
     flex: 0 0 210px;
+    width: 210px; 
+    min-width: 0; 
     text-align: center;
 }
 
@@ -458,6 +462,9 @@ button, input, select {
 }
 
 @keyframes podcast-scroll {
+    from {
+        transform: translateX(0);
+    }
     to {
         transform: translateX(-50%);
     }
@@ -515,6 +522,7 @@ button, input, select {
 
     .dashboard-podcast {
         flex-basis: 160px;
+        width: 160px;
     }
 
     .dashboard-podcast img {
