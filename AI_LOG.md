@@ -1,13 +1,18 @@
 // AI Log
 
 // Front-End Development
-//Search Page
+// General
 VS Code Agent
 Command: Look through the PodLog Wireframe PDFs and note the styles for each page
     It summarized style findings by reviewing the PDF wireframes.
 
+//Search Page
+VS Code Agent
 Command: Apply some styling to the Search page according to the Search page wireframe. Ask before implementing anything.
     AI changed our stylesheet and search.ejs page to match stylings reviewed in wireframe. Ran npm commands to ensure server.js still functioned. Accepted changes.
+
+Command: on the Search page, it always defaults to the podcast "Planet Money." Can this be randomized or better yet, keep the placeholder text in the search bar default and instead randomize a list of "popular" podcasts beneath until a user inputs a search query?
+    Search page now default displays placeholder text, doesn't add in "Planet Money," and now scrolls "popular" podcasts below as a default state. Also included headings for states where a search has no matches and when search results return. Accepted changes.
 
 
 // Landing/Home Page
@@ -25,8 +30,3 @@ VS Code Agent
 Adapted from Wireframe
 Command: Build a profile page based on the page 5 on the wireframe (where it says Display Name) - users should see their profile picture and username on the main page and any podcasts they add to their page. Ask me before implementing any changes.
     Updated the page, added placeholder elements (profile picture, username, bio, follower counts, etc).
-
-// Search Page
-VS Code Agent
-Command: on the Search page, it always defaults to the podcast "Planet Money." Can this be randomized or better yet, keep the placeholder text in the search bar default and instead randomize a list of "popular" podcasts beneath until a user inputs a search query?
-    Search page now default displays placeholder text, doesn't add in "Planet Money," and now scrolls "popular" podcasts below as a default state. Also included headings for states where a search has no matches and when search results return. Accepted changes.
