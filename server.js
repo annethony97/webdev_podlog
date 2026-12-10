@@ -12,19 +12,6 @@ const api = podcastIndexApi(
   '9fV7geJ9vtGJTsKHvK$AbwGPxfs9uW9q#Zan3ukm',
   'webdev_podlog/1.0 (https://github.com/annethony97/webdev_podlog)'
 );
-
-
-async function main() {
-    const { feeds } = await api.searchByTerm('Planet Money')
-    console.log(feeds[0].title)
-    console.log(feeds[0].author)
-    console.log(feeds[0].image)
-}
-
-main().catch(console.error)
-
-
-
 // Static files (images, PDFs, CSS) served from /public
 app.use(express.static(path.join(__dirname, "public")));
 
@@ -53,10 +40,11 @@ function shuffled(feeds) {
 // Three routes that accept data
 app.get("/", async (req, res, next) => {
     try {
-        const { feeds } = await api.searchByTerm("Planet Money");
+        const { feeds } = await api.podcastsTrending(50);
+        const randomFeeds = shuffled(feeds);
         res.render("landingpage", {
-            friendsFeeds: shuffled(feeds).slice(0, 4),
-            newEpisodeFeeds: shuffled(feeds).slice(0, 4)
+            friendsFeeds: randomFeeds.slice(0, 4),
+            newEpisodeFeeds: randomFeeds.slice(4, 8)
         });
     } catch (error) {
         next(error);
