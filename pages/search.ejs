@@ -12,16 +12,7 @@
     <link rel="stylesheet" href="/style.css">
 </head>
 <body class="search-page">
-    <header class="site-header">
-        <a class="brand" href="/" aria-label="PodLog home">
-            <h1>PodLog</h1>
-            <img src="/images/mic.png" alt="" class="brand-mic">
-        </a>
-        <nav class="primary-nav" aria-label="Primary navigation">
-            <a class="active" href="/search">Search</a>
-            <a href="/profile">Profile</a>
-        </nav>
-    </header>
+    <%- include('partials/header', { current: 'search' }) %>
 
     <main class="search-content">
         <div class="search-stripes" aria-hidden="true">
