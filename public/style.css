@@ -787,6 +787,27 @@ button, input, select {
     font-style: italic;
 }
 
+.favorite-toggle-form {
+    margin-top: 12px;
+}
+
+.favorite-toggle {
+    width: 100%;
+    min-height: 38px;
+    border: 2px solid #992800;
+    border-radius: 999px;
+    padding: 8px 12px;
+    background: transparent;
+    color: #992800;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.favorite-toggle.is-favorite {
+    background: #992800;
+    color: #FFF4CC;
+}
+
 .listen-edit {
     margin-top: 14px;
     text-align: left;

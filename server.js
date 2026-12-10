@@ -149,6 +149,20 @@ app.post("/library/:id/update", async (req, res, next) => {
     }
 });
 
+app.post("/library/:id/favorite", async (req, res, next) => {
+    const isFavorite = req.body.is_favorite;
+    if (isFavorite !== "0" && isFavorite !== "1") {
+        return res.status(400).send("A valid favorite state is required.");
+    }
+
+    try {
+        await db.setListeningEntryFavorite(req.params.id, isFavorite === "1");
+        res.redirect("/profile");
+    } catch (error) {
+        next(error);
+    }
+});
+
 app.post("/library/:id/delete", async (req, res, next) => {
     try {
         await db.deleteListeningEntry(req.params.id);

@@ -42,9 +42,10 @@
 
         <section class="favorite-section" aria-labelledby="favorites-heading">
             <h2 id="favorites-heading">Favorite Podcasts</h2>
-            <% if (entries.length) { %>
+            <% const favoriteEntries = entries.filter(entry => entry.is_favorite); %>
+            <% if (favoriteEntries.length) { %>
                 <div class="favorite-rail">
-                    <% entries.slice(0, 4).forEach(entry => { %>
+                    <% favoriteEntries.forEach(entry => { %>
                         <article class="favorite-podcast">
                             <% if (entry.artwork_url) { %>
                                 <img src="<%= entry.artwork_url %>" alt="<%= entry.title %> cover art">
@@ -56,7 +57,7 @@
                     <% }) %>
                 </div>
             <% } else { %>
-                <p class="profile-empty">Add podcasts to your library to see them here.</p>
+                <p class="profile-empty">Favorite a podcast to see it here.</p>
             <% } %>
         </section>
 
@@ -86,6 +87,13 @@
                             <% if (entry.review) { %>
                                 <p class="listen-review"><%= entry.review %></p>
                             <% } %>
+
+                            <form class="favorite-toggle-form" action="/library/<%= entry.id %>/favorite" method="POST">
+                                <input type="hidden" name="is_favorite" value="<%= entry.is_favorite ? '0' : '1' %>">
+                                <button class="favorite-toggle <%= entry.is_favorite ? 'is-favorite' : '' %>" type="submit" aria-pressed="<%= entry.is_favorite ? 'true' : 'false' %>">
+                                    <%= entry.is_favorite ? 'Remove from favorites' : 'Add to favorites' %>
+                                </button>
+                            </form>
 
                             <details class="listen-edit">
                                 <summary>Edit listen</summary>

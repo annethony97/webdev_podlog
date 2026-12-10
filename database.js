@@ -15,6 +15,7 @@ function initializeDatabase() {
                 artist TEXT,
                 artwork_url TEXT,
                 status TEXT NOT NULL DEFAULT 'listening',
+                is_favorite INTEGER NOT NULL DEFAULT 0,
                 rating INTEGER,
                 review TEXT,
                 created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
@@ -26,9 +27,31 @@ function initializeDatabase() {
         db.run(query, (error) => {
             if (error) {
                 reject(error);
-            } else {
-                resolve();
+                return;
             }
+
+            db.all("PRAGMA table_info(listening_entries)", (pragmaError, columns) => {
+                if (pragmaError) {
+                    reject(pragmaError);
+                    return;
+                }
+
+                if (columns.some((column) => column.name === "is_favorite")) {
+                    resolve();
+                    return;
+                }
+
+                db.run(
+                    "ALTER TABLE listening_entries ADD COLUMN is_favorite INTEGER NOT NULL DEFAULT 0",
+                    (migrationError) => {
+                        if (migrationError) {
+                            reject(migrationError);
+                        } else {
+                            resolve();
+                        }
+                    }
+                );
+            });
         });
     });
 }
@@ -120,6 +143,23 @@ function updateListeningEntry(id, updates) {
     });
 }
 
+// Set favorite state
+function setListeningEntryFavorite(id, isFavorite) {
+    return new Promise((resolve, reject) => {
+        db.run(
+            "UPDATE listening_entries SET is_favorite = ? WHERE id = ?",
+            [isFavorite ? 1 : 0, id],
+            function (error) {
+                if (error) {
+                    reject(error);
+                } else {
+                    resolve({ id: Number(id), changes: this.changes });
+                }
+            }
+        );
+    });
+}
+
 // Delete
 function deleteListeningEntry(id) {
     return new Promise((resolve, reject) => {
@@ -143,5 +183,6 @@ module.exports = {
     getListeningEntries,
     getListeningEntryById,
     updateListeningEntry,
+    setListeningEntryFavorite,
     deleteListeningEntry
 };
