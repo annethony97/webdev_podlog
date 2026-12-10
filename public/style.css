@@ -131,6 +131,10 @@ button, input, select {
     position: relative;
     z-index: 1;
     margin: 0 0 24px;
+    padding: 8px 18px;
+    border: 2px solid #992800;
+    border-radius: 12px;
+    background: #FFF4CC;
     font-family: Arial, sans-serif;
     font-size: clamp(28px, 4vw, 42px);
     line-height: 1.1;
