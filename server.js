@@ -103,6 +103,33 @@ app.get("/profile", async (req, res, next) => {
     }
 });
 
+app.post("/library", async (req, res, next) => {
+    const collectionId = Number(req.body.collection_id);
+    const title = typeof req.body.title === "string" ? req.body.title.trim() : "";
+    const artist = typeof req.body.artist === "string" ? req.body.artist.trim() : "";
+    const artworkUrl = typeof req.body.artwork_url === "string" ? req.body.artwork_url.trim() : "";
+
+    if (!Number.isSafeInteger(collectionId) || collectionId < 1 || !title) {
+        return res.status(400).send("A valid podcast ID and title are required.");
+    }
+
+    try {
+        await db.addListeningEntry({
+            collection_id: collectionId,
+            title,
+            artist,
+            artwork_url: artworkUrl,
+            status: "listening"
+        });
+        res.redirect("/profile");
+    } catch (error) {
+        if (error.code === "SQLITE_CONSTRAINT") {
+            return res.status(409).send("This podcast is already in your profile.");
+        }
+        next(error);
+    }
+});
+
 app.post("/review", (req, res) => {
 
     res.send("Review added to your profile. CHANGE 1");

@@ -1,38 +1,123 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>My Profile</title>
-
+    <title>My Profile | PodLog</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://fonts.googleapis.com/css2?family=Calistoga&display=swap" rel="stylesheet">
-
     <link rel="stylesheet" href="/style.css">
 </head>
-<body>
-    <a href="/">Home</a>
-    <h1>My Podcasts</h1>
-    <% entries.forEach(entry => { %>
-        <div>
-            <img src="<%= entry.artwork_url %>" width="100">
-            <h3><%= entry.title %></h3>
-            <p><%= entry.artist %></p>
-            <p>Status: <%= entry.status %> | Rating: <%= entry.rating %></p>
-            <p><%= entry.review %></p>
+<body class="profile-page">
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="PodLog home">
+            <h1>PodLog</h1>
+            <img src="/images/mic.png" alt="" class="brand-mic">
+        </a>
+        <nav class="primary-nav" aria-label="Primary navigation">
+            <a href="/search">Search</a>
+            <a class="active" href="/profile" aria-current="page">Profile</a>
+        </nav>
+    </header>
 
-            <form action="/library/<%= entry.id %>/update" method="POST">
-                <select name="status">
-                    <option value="listening">Listening</option>
-                    <option value="finished">Finished</option>
-                </select>
-                <input type="number" name="rating" min="1" max="5" value="<%= entry.rating %>">
-                <input name="review" value="<%= entry.review %>">
-                <button>Update</button>
-            </form>
+    <main class="profile-content">
+        <section class="profile-overview" aria-label="Profile information">
+            <div class="profile-identity">
+                <img class="profile-avatar" src="/images/profile-placeholder.svg" alt="Placeholder profile picture">
+                <div>
+                    <h2>Display Name</h2>
+                    <p class="profile-username">@username</p>
+                    <p class="profile-bio-label">BIO</p>
+                    <p class="profile-bio">Podcast listener and collector.</p>
+                </div>
+            </div>
+            <div class="profile-stats" aria-label="Social counts">
+                <p><strong>12</strong><span>Followers</span></p>
+                <p><strong>90</strong><span>Following</span></p>
+            </div>
+            <div class="profile-actions" aria-label="Profile sections">
+                <span>Lists</span>
+                <span>Settings</span>
+            </div>
+        </section>
 
-            <form action="/library/<%= entry.id %>/delete" method="POST">
-                <button>Delete</button>
-            </form>
-        </div>
-        <hr>
-    <% }) %>
+        <section class="favorite-section" aria-labelledby="favorites-heading">
+            <h2 id="favorites-heading">Favorite Podcasts</h2>
+            <% if (entries.length) { %>
+                <div class="favorite-rail">
+                    <% entries.slice(0, 4).forEach(entry => { %>
+                        <article class="favorite-podcast">
+                            <% if (entry.artwork_url) { %>
+                                <img src="<%= entry.artwork_url %>" alt="<%= entry.title %> cover art">
+                            <% } else { %>
+                                <div class="favorite-art-placeholder" role="img" aria-label="No cover art available">♪</div>
+                            <% } %>
+                            <span><%= entry.title %></span>
+                        </article>
+                    <% }) %>
+                </div>
+            <% } else { %>
+                <p class="profile-empty">Add podcasts to your library to see them here.</p>
+            <% } %>
+        </section>
+
+        <section class="recent-section" aria-labelledby="recent-heading">
+            <h2 id="recent-heading">Recent Listens</h2>
+            <% if (entries.length) { %>
+                <div class="recent-grid">
+                    <% entries.forEach(entry => { %>
+                        <article class="listen-card">
+                            <% if (entry.artwork_url) { %>
+                                <img class="listen-artwork" src="<%= entry.artwork_url %>" alt="<%= entry.title %> cover art">
+                            <% } else { %>
+                                <div class="listen-art-placeholder" role="img" aria-label="No cover art available">♪</div>
+                            <% } %>
+                            <h3><%= entry.title %></h3>
+                            <p class="listen-artist"><%= entry.artist || "Unknown studio" %></p>
+                            <p class="listen-status"><%= entry.status %></p>
+                            <% if (entry.rating) { %>
+                                <div class="listen-rating" aria-label="Rated <%= entry.rating %> out of 5">
+                                    <% for (let star = 1; star <= 5; star++) { %>
+                                        <span class="<%= star <= entry.rating ? 'filled' : '' %>" aria-hidden="true">★</span>
+                                    <% } %>
+                                </div>
+                            <% } else { %>
+                                <p class="rating-prompt">Not rated yet</p>
+                            <% } %>
+                            <% if (entry.review) { %>
+                                <p class="listen-review"><%= entry.review %></p>
+                            <% } %>
+
+                            <details class="listen-edit">
+                                <summary>Edit listen</summary>
+                                <form action="/library/<%= entry.id %>/update" method="POST">
+                                    <label>
+                                        Status
+                                        <select name="status">
+                                            <option value="listening" <%= entry.status === "listening" ? "selected" : "" %>>Listening</option>
+                                            <option value="finished" <%= entry.status === "finished" ? "selected" : "" %>>Finished</option>
+                                        </select>
+                                    </label>
+                                    <label>
+                                        Rating (1–5)
+                                        <input type="number" name="rating" min="1" max="5" value="<%= entry.rating || '' %>">
+                                    </label>
+                                    <label>
+                                        Review
+                                        <input name="review" value="<%= entry.review || '' %>">
+                                    </label>
+                                    <button type="submit">Update</button>
+                                </form>
+                                <form action="/library/<%= entry.id %>/delete" method="POST">
+                                    <button class="delete-button" type="submit">Delete podcast</button>
+                                </form>
+                            </details>
+                        </article>
+                    <% }) %>
+                </div>
+            <% } else { %>
+                <p class="profile-empty">Your logged podcasts will show up here.</p>
+            <% } %>
+        </section>
+    </main>
 </body>
 </html>

@@ -43,6 +43,13 @@
                     <img src="<%= feed.image %>" alt="">
                     <h3><%= feed.title %></h3>
                     <p><%= feed.author %></p>
+                    <form class="save-podcast-form" action="/library" method="POST">
+                        <input type="hidden" name="collection_id" value="<%= feed.id %>">
+                        <input type="hidden" name="title" value="<%= feed.title %>">
+                        <input type="hidden" name="artist" value="<%= feed.author %>">
+                        <input type="hidden" name="artwork_url" value="<%= feed.image %>">
+                        <button type="submit">Add to profile</button>
+                    </form>
                 </article>
             <% }) %>
         </section>
