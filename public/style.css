@@ -399,7 +399,7 @@ button, input, select {
 .podcast-rail {
     display: flex;
     width: max-content;
-    animation: podcast-scroll 60s linear infinite;
+    animation: podcast-scroll 70s linear infinite;
 }
 
 .podcast-rail-window:hover .podcast-rail,

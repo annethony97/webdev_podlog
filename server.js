@@ -43,8 +43,8 @@ app.get("/", async (req, res, next) => {
         const { feeds } = await api.podcastsTrending(50);
         const randomFeeds = shuffled(feeds);
         res.render("landingpage", {
-            friendsFeeds: randomFeeds.slice(0, 4),
-            newEpisodeFeeds: randomFeeds.slice(4, 8)
+            friendsFeeds: randomFeeds.slice(0, 16),
+            newEpisodeFeeds: randomFeeds.slice(17, 32)
         });
     } catch (error) {
         next(error);
