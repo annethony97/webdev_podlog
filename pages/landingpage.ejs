@@ -16,7 +16,7 @@
 
     <main class="dashboard-content">
         <section class="dashboard-section" aria-labelledby="friends-heading">
-            <h2 id="friends-heading">Trending Podcasts</h2>
+            <h1 id="friends-heading">Trending Podcasts</h1>
             <% if (friendsFeeds.length) { %>
                 <div class="podcast-rail-window">
                     <div class="podcast-rail">
@@ -24,7 +24,7 @@
                             <% friendsFeeds.forEach(feed => { %>
                                 <article class="dashboard-podcast">
                                     <img src="<%= feed.image %>" alt="<%= feed.title %> cover art">
-                                    <h3><%= feed.title %></h3>
+                                    <h2><%= feed.title %></h2>
                                     <p><%= feed.author %></p>
                                 </article>
                             <% }) %>
@@ -46,7 +46,7 @@
         </section>
 
         <section class="dashboard-section" aria-labelledby="episodes-heading">
-            <h2 id="episodes-heading">We Think You May Like These Podcasts!</h2>
+            <h1 id="episodes-heading">We Think You May Like These Podcasts!</h1>
             <% if (newEpisodeFeeds.length) { %>
                 <div class="podcast-rail-window">
                     <div class="podcast-rail">
@@ -54,7 +54,7 @@
                             <% newEpisodeFeeds.forEach(feed => { %>
                                 <article class="dashboard-podcast">
                                     <img src="<%= feed.image %>" alt="<%= feed.title %> cover art">
-                                    <h3><%= feed.title %></h3>
+                                    <h2><%= feed.title %></h2>
                                     <p><%= feed.author %></p>
                                 </article>
                             <% }) %>
@@ -63,7 +63,7 @@
                             <% newEpisodeFeeds.forEach(feed => { %>
                                 <article class="dashboard-podcast">
                                     <img src="<%= feed.image %>" alt="">
-                                    <h3><%= feed.title %></h3>
+                                    <h2><%= feed.title %></h2>
                                     <p><%= feed.author %></p>
                                 </article>
                             <% }) %>
