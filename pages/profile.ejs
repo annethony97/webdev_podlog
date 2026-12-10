@@ -14,11 +14,12 @@
     <%- include('partials/header', { current: 'profile' }) %>
 
     <main class="profile-content">
-        <section class="profile-overview" aria-label="Profile information">
+        <h1 class="profile-page-heading">My Profile</h1>
+        <section class="profile-overview" aria-labelledby="profile-name">
             <div class="profile-identity">
                 <img class="profile-avatar" src="/images/profile-placeholder.svg" alt="Placeholder profile picture">
                 <div>
-                    <h2>Display Name</h2>
+                    <h2 id="profile-name">Display Name</h2>
                     <p class="profile-username">@username</p>
                     <p class="profile-bio-label">BIO</p>
                     <p class="profile-bio">Podcast listener and collector.</p>
@@ -38,7 +39,7 @@
                             <% } else { %>
                                 <div class="favorite-art-placeholder" role="img" aria-label="No cover art available">♪</div>
                             <% } %>
-                            <span><%= entry.title %></span>
+                            <h3><%= entry.title %></h3>
                         </article>
                     <% }) %>
                 </div>

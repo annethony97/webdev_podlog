@@ -127,6 +127,16 @@ button, input, select {
     background: #FFAF00;
 }
 
+.search-page .search-page-heading {
+    position: relative;
+    z-index: 1;
+    margin: 0 0 24px;
+    font-family: Arial, sans-serif;
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.1;
+    text-align: center;
+}
+
 .search-page .search-form {
     position: relative;
     z-index: 1;
@@ -593,6 +603,11 @@ button, input, select {
     padding: 12px 4.5% 60px;
 }
 
+.profile-page-heading {
+    margin: 0 0 24px;
+    font-size: clamp(30px, 3.5vw, 42px);
+}
+
 .profile-overview {
     display: grid;
     grid-template-columns: minmax(0, 1.5fr) minmax(200px, 1fr) auto;
@@ -741,7 +756,8 @@ button, input, select {
     object-fit: cover;
 }
 
-.favorite-podcast span {
+.favorite-podcast h3 {
+    margin: 0;
     max-width: 180px;
     font-size: 15px;
     font-weight: 800;

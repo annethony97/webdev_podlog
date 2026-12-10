@@ -2,16 +2,26 @@
     <a class="skip-link" href="#main">Skip to main content</a>
 <% } %>
 <header class="site-header">
-    <a class="brand" href="/">
-        <span class="brand-name">PodLog</span>
-        <img src="/images/mic.png" alt="" class="brand-mic">
-    </a>
+    <% if (current === 'home') { %>
+        <div class="brand">
+            <span class="brand-name">PodLog</span>
+            <img src="/images/mic.png" alt="" class="brand-mic">
+        </div>
+    <% } else { %>
+        <a class="brand" href="/">
+            <span class="brand-name">PodLog</span>
+            <img src="/images/mic.png" alt="" class="brand-mic">
+        </a>
+    <% } %>
     <nav class="primary-nav" aria-label="Primary">
-        <% if (current !== 'home') { %>
-            <a href="/">Home</a>
+        <% if (current !== 'search') { %>
+            <a href="/search">Search</a>
         <% } %>
-        <a href="/search" <%- current === 'search' ? 'class="active" aria-current="page"' : '' %>>Search</a>
-        <a href="/articles" <%- current === 'articles' ? 'class="active" aria-current="page"' : '' %>>Articles</a>
-        <a href="/profile" <%- current === 'profile' ? 'class="active" aria-current="page"' : '' %>>Profile</a>
+        <% if (current !== 'articles') { %>
+            <a href="/articles">Articles</a>
+        <% } %>
+        <% if (current !== 'profile') { %>
+            <a href="/profile">Profile</a>
+        <% } %>
     </nav>
 </header>
