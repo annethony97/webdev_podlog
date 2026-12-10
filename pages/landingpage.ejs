@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Review and log your favorite podcasts, and discover new ones!">
     <meta name="keywords" content="podcast, review, log, discover, search">
+    <link rel="icon" href="public/images/mic.png" type="image/x-icon">
     <link href="https://fonts.googleapis.com/css2?family=Calistoga&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="/style.css">
@@ -17,34 +18,58 @@
         <section class="dashboard-section" aria-labelledby="friends-heading">
             <h2 id="friends-heading">What Your Friends Have Been Listening To</h2>
             <% if (friendsFeeds.length) { %>
-                <div class="podcast-rail">
-                    <% friendsFeeds.forEach(feed => { %>
-                        <article class="dashboard-podcast">
-                            <img src="<%= feed.image %>" alt="<%= feed.title %> cover art">
-                            <h3><%= feed.title %></h3>
-                            <p><%= feed.author %></p>
-                        </article>
-                    <% }) %>
+                <div class="podcast-rail-window">
+                    <div class="podcast-rail">
+                        <div class="podcast-rail-set">
+                            <% friendsFeeds.forEach(feed => { %>
+                                <article class="dashboard-podcast">
+                                    <img src="<%= feed.image %>" alt="<%= feed.title %> cover art">
+                                    <h3><%= feed.title %></h3>
+                                    <p><%= feed.author %></p>
+                                </article>
+                            <% }) %>
+                        </div>
+                        <div class="podcast-rail-set" aria-hidden="true">
+                            <% friendsFeeds.forEach(feed => { %>
+                                <article class="dashboard-podcast">
+                                    <img src="<%= feed.image %>" alt="">
+                                    <h3><%= feed.title %></h3>
+                                    <p><%= feed.author %></p>
+                                </article>
+                            <% }) %>
+                        </div>
+                    </div>
                 </div>
-                <span class="rail-arrow" aria-hidden="true"></span>
             <% } else { %>
                 <p class="empty-state">Connect with your friends to see their podcasts!</p>
             <% } %>
         </section>
 
         <section class="dashboard-section" aria-labelledby="episodes-heading">
-            <h2 id="episodes-heading">New Episodes From Your Followed Podcasts</h2>
+            <h2 id="episodes-heading">We think you may like these podcast!</h2>
             <% if (newEpisodeFeeds.length) { %>
-                <div class="podcast-rail">
-                    <% newEpisodeFeeds.forEach(feed => { %>
-                        <article class="dashboard-podcast">
-                            <img src="<%= feed.image %>" alt="<%= feed.title %> cover art">
-                            <h3><%= feed.title %></h3>
-                            <p><%= feed.author %></p>
-                        </article>
-                    <% }) %>
+                <div class="podcast-rail-window">
+                    <div class="podcast-rail">
+                        <div class="podcast-rail-set">
+                            <% newEpisodeFeeds.forEach(feed => { %>
+                                <article class="dashboard-podcast">
+                                    <img src="<%= feed.image %>" alt="<%= feed.title %> cover art">
+                                    <h3><%= feed.title %></h3>
+                                    <p><%= feed.author %></p>
+                                </article>
+                            <% }) %>
+                        </div>
+                        <div class="podcast-rail-set" aria-hidden="true">
+                            <% newEpisodeFeeds.forEach(feed => { %>
+                                <article class="dashboard-podcast">
+                                    <img src="<%= feed.image %>" alt="">
+                                    <h3><%= feed.title %></h3>
+                                    <p><%= feed.author %></p>
+                                </article>
+                            <% }) %>
+                        </div>
+                    </div>
                 </div>
-                <span class="rail-arrow" aria-hidden="true"></span>
             <% } else { %>
                 <p class="empty-state">Log some podcasts to see new content!</p>
             <% } %>

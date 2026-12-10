@@ -21,6 +21,9 @@ Command: now create the Friends dashboard page from the wireframe into landingpa
     AI changed our stylesheet and landingpage.ejs to match stylings reviewed in wireframe. Accepted changes.
     Did suggest back-end adjustment in server.js, lines 45-56, so that this page properly pulled from API data.
 
+Command: On the landing page, can you remove the arrows at the end of each recommendation bar, and instead randomize podcast cards and make them slowly endlessly scroll to the left?
+    
+
 // Profile Page
 VS Code Agent
 Adapted from Wireframe

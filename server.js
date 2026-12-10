@@ -40,15 +40,23 @@ app.use(express.json());
 // For parsing application/x-www-form-urlencoded
 app.use(express.urlencoded({ extended: true }));
 
+function shuffled(feeds) {
+    const result = [...feeds];
+    for (let index = result.length - 1; index > 0; index -= 1) {
+        const swapIndex = Math.floor(Math.random() * (index + 1));
+        [result[index], result[swapIndex]] = [result[swapIndex], result[index]];
+    }
+    return result;
+}
+
 // Routes
 // Three routes that accept data
 app.get("/", async (req, res, next) => {
     try {
         const { feeds } = await api.searchByTerm("Planet Money");
-        const dashboardFeeds = feeds.slice(0, 4);
         res.render("landingpage", {
-            friendsFeeds: dashboardFeeds,
-            newEpisodeFeeds: dashboardFeeds
+            friendsFeeds: shuffled(feeds).slice(0, 4),
+            newEpisodeFeeds: shuffled(feeds).slice(0, 4)
         });
     } catch (error) {
         next(error);

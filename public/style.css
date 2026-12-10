@@ -368,16 +368,30 @@ button, input, select {
     font-weight: 800;
 }
 
+.podcast-rail-window {
+    overflow: hidden;
+}
+
 .podcast-rail {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    display: flex;
+    width: max-content;
+    animation: podcast-scroll 60s linear infinite;
+}
+
+.podcast-rail-window:hover .podcast-rail,
+.podcast-rail-window:focus-within .podcast-rail {
+    animation-play-state: paused;
+}
+
+.podcast-rail-set {
+    display: flex;
     align-items: start;
     gap: 28px;
-    padding: 48px 80px 18px 24px;
+    padding: 48px 28px 18px 24px;
 }
 
 .dashboard-podcast {
-    min-width: 0;
+    flex: 0 0 210px;
     text-align: center;
 }
 
@@ -404,25 +418,10 @@ button, input, select {
     font-weight: 700;
 }
 
-.rail-arrow {
-    position: absolute;
-    top: 50%;
-    right: 0;
-    width: 74px;
-    height: 32px;
-    background: #992800;
-    transform: translateY(8px);
-}
-
-.rail-arrow::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    right: -1px;
-    border-top: 37px solid transparent;
-    border-bottom: 37px solid transparent;
-    border-left: 40px solid #992800;
-    transform: translateY(-50%);
+@keyframes podcast-scroll {
+    to {
+        transform: translateX(-50%);
+    }
 }
 
 .empty-state {
@@ -470,10 +469,13 @@ button, input, select {
         padding: 10px 14px;
     }
 
-    .podcast-rail {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 24px 16px;
-        padding: 30px 0 18px;
+    .podcast-rail-set {
+        gap: 16px;
+        padding: 30px 16px 18px 0;
+    }
+
+    .dashboard-podcast {
+        flex-basis: 160px;
     }
 
     .dashboard-podcast img {
@@ -488,13 +490,23 @@ button, input, select {
         font-size: 13px;
     }
 
-    .rail-arrow {
-        display: none;
-    }
-
     .empty-state {
         padding: 36px 12px;
         font-size: 17px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .podcast-rail-window {
+        overflow-x: auto;
+    }
+
+    .podcast-rail {
+        animation: none;
+    }
+
+    .podcast-rail-set[aria-hidden="true"] {
+        display: none;
     }
 }
 
